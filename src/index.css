@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', 'Outfit', 'Arial Black', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --color-neo-chartreuse: #d4ff00;
+  --color-neo-teal: #00f0ff;
+  --color-neo-orange: #ff5e00;
+  --color-neo-pink: #ff007f;
+  --color-neo-yellow: #ffe600;
+  --color-neo-purple: #a100ff;
+  --color-neo-green: #00ff66;
+}
+
+body {
+  background-color: #f3f3f3;
+  font-family: var(--font-sans);
+  color: #000000;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Custom Neo-Brutalist mechanical press effect */
+.neo-press {
+  transition: all 0.05s ease-in-out;
+}
+.neo-press:active:not(:disabled) {
+  transform: translate(4px, 4px);
+  box-shadow: 0px 0px 0px 0px rgba(0,0,0,1) !important;
+}
+
+/* Simple animation for chips and card dealing */
+@keyframes deal-card {
+  0% {
+    transform: translateY(-50px) rotate(-10deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) rotate(0);
+    opacity: 1;
+  }
+}
+
+.deal-anim {
+  animation: deal-card 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Shake animation for errors */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+.shake-anim {
+  animation: shake 0.25s ease-in-out;
+}
